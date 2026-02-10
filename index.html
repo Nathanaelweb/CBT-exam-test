@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST 111 CBT Exam</title>
+
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #eef2f5;
+    margin: 0;
+    padding: 0;
+    transition: background 0.3s ease;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 25px 20px;
+    min-height: 100vh;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+h1 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 20px;
+    animation: slideDown 0.6s ease forwards;
+}
+
+.timer {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d9534f;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+#question-counter {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #555;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.options label {
+    display: block;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    position: relative;
+    overflow: hidden;
+}
+
+.options input {
+    margin-right: 10px;
+}
+
+.options label:hover {
+    background: #e0f0ff;
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #104e00;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.result {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 22px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.pass {
+    color: green;
+    font-weight: bold;
+    font-size: 24px;
+    animation: glow 1.5s infinite;
+}
+
+.fail {
+    color: red;
+    font-weight: bold;
+    font-size: 24px;
+    animation: shake 0.8s;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 600px) {
+    .question {
+        font-size: 16px;
+    }
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pulse {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.05);}
+    100% { transform: scale(1);}
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 5px #0f0; }
+    50% { text-shadow: 0 0 20px #0f0; }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>GST 111 – CBT Examination</h1>
+    <div class="timer" id="timer">Time Left: 60:00</div>
+    <!-- Add this in your HTML where you want the question number -->
+<p id="question-counter"></p>
+
+
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="prevQuestion()">Previous</button>
+        <button onclick="nextQuestion()">Next</button>
+        <button onclick="submitExam()">Submit</button>
+    </div>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+/* ================= QUESTIONS ================= */
+/* ADD ALL 90 QUESTIONS HERE (structure already supports it) */
+
+let questions = [
+    {
+        q: "Which of the following is not a part of the writing process?",
+        options: ["Revising", "Editing", "Proofreading", "Speaking"],
+        answer: "Speaking"
+    },
+    {
+        q: "Which of the following is not a component of effective communication?",
+        options: ["Listening", "Feedback", "Noise", "Silence"],
+        answer: "Noise"
+    },
+    {
+        q: "The genre of literature written to be performed on stage is called",
+        options: ["Prose", "Drama", "Poetry", "Fiction"],
+        answer: "Drama"
+    },
+    {
+        q: "Which of the following is not a type of essay writing?",
+        options: ["Expository", "Narrative", "Persuasive", "Literal"],
+        answer: "Literal"
+    },
+    {
+        q: "The figure of speech that gives human qualities to non-living things is called",
+        options: ["Use of contractions", "Objective tone", " Organized structure", " Impersonal language"],
+        answer: "Use of contractions"
+    },
+    {
+        q: "Which of the following is not a characteristic of formal writing?",
+        options: ["Simile", "Metaphor", "Personification", "Alliteration"],
+        answer: "Personification"
+    },
+    {
+    q: "Identify the odd one out in the context of language skills",
+    options: ["Writing", "Reading", "Painting", "Listening"],
+    answer: "Painting"
+},
+{
+    q: "In reading, the technique of quickly identifying the main ideas of a text is known as",
+    options: ["Scanning", "Skimming", "Critical reading", "Intensive reading"],
+    answer: "Skimming"
+},
+{
+    q: "The words 'tarmac', 'takeoff', and 'cockpit' belong to the register of",
+    options: ["Medicine", "Aviation", "Law", "Agriculture"],
+    answer: "Aviation"
+},
+{
+    q: "Which of these is not a form of figurative language?",
+    options: ["Alliteration", "Onomatopoeia", "Syntax", "Metaphor"],
+    answer: "Syntax"
+},
+{
+    q: "The ability to understand and interpret information presented visually, such as graphs and charts, is called",
+    options: ["Reading fluency", "Visual literacy", "Listening comprehension", "Critical analysis"],
+    answer: "Visual literacy"
+},
+{
+    q: "Which of the following is not a type of reading?",
+    options: ["Skimming", "Head movement", "Scanning", "Critical reading"],
+    answer: "Head movement"
+},
+{
+    q: "Identify the first in usage among the language skills we have in English",
+    options: ["Reading", "Listening", "Speaking", "Writing"],
+    answer: "Listening"
+},
+{
+    q: "In writing, the word 'Outlining' is also called",
+    options: ["Preparation", "Pre-writing", "Post-writing", "Drafting"],
+    answer: "Preparation"
+},
+{
+    q: "The expression, 'the roaring of the injured lion was heard all over the continent,' is an example of which figure of speech?",
+    options: ["Oxymoron", "Paradox", "Hyperbole", "Metonymy"],
+    answer: "Hyperbole"
+},
+{
+    q: "The genre of literature which has to do with verse is called",
+    options: ["Drama", "Theme", "Poetry", "Prose"],
+    answer: "Poetry"
+},
+{
+    q: "The expression, 'Thomas is the Tiger of the town,' is an example of which figure of speech?",
+    options: ["Synecdoche", "Metaphor", "Euphemism", "Paradox"],
+    answer: "Metaphor"
+},
+{
+    q: "Which of the following is not an essay type?",
+    options: ["Narrative", "Descriptive", "Argumentative", "Argument"],
+    answer: "Argument"
+},
+{
+    q: "Which part of the essay arouses the interest of the readers?",
+    options: ["Conclusion", "Body paragraphs", "The body of the essay", "Introduction"],
+    answer: "Introduction"
+},
+{
+    q: "Which of the following requires the address of the addressee?",
+    options: ["Semi-formal letter", "A letter to a loved one", "Informal letter", "Formal letter"],
+    answer: "Formal letter"
+},
+{
+    q: "Which of the following are productive skills?",
+    options: ["Reading/listening", "Speaking/listening", "Writing/speaking", "Reading/writing"],
+    answer: "Writing/speaking"
+},
+{
+    q: "Communication can be categorized into how many types?",
+    options: ["Three", "Four", "Five", "Six"],
+    answer: "Four"
+},
+{
+    q: "The ability to read and understand written words is called",
+    options: ["Visual literacy", "Reading fluency", "Listening comprehension", "Analytical skills"],
+    answer: "Reading fluency"
+},
+{
+    q: "The expression, 'John runs faster than the wind,' is an example of",
+    options: ["Simile", "Metaphor", "Hyperbole", "Irony"],
+    answer: "Hyperbole"
+},
+{
+    q: "Visual communication includes the following except",
+    options: ["Photographs", "Graphs", "Sketches", "Public address system"],
+    answer: "Public address system"
+},
+{
+    q: "Synecdoche is a figure of speech that",
+    options: ["Talks about homosexuals", "Replaces a part by a whole or a whole by the part", "Emphasizes inanimate objects behaving like living objects", "Compares two or more things"],
+    answer: "Replaces a part by a whole or a whole by the part"
+},
+{
+    q: "Which of the following stages is correct in composition writing?",
+    options: [
+        "Outline, brainstorming, editing, drafting",
+        "Brainstorming, drafting, outline, editing",
+        "Outline, editing, drafting, brainstorming",
+        "Brainstorming, outline, drafting, editing"
+    ],
+    answer: "Brainstorming, outline, drafting, editing"
+},
+{
+    q: "Which part of the essay presents the writer's arguments or main points?",
+    options: ["Introduction", "Conclusion", "Body paragraphs", "Outline"],
+    answer: "Body paragraphs"
+},
+{
+    q: "There is communication breakdown when there is no ___ from a recipient.",
+    options: ["Decoding", "Feedback", "Channel", "Writing"],
+    answer: "Feedback"
+},
+{
+    q: "The quoted expression in, 'All the intelligent students received award last week' is a",
+    options: ["Phrase", "Clause", "Pre-modification"],
+    answer: "Clause"
+},
+{
+    q: "Which of the following is not a mode of communication?",
+    options: ["Verbal", "Non-verbal", "Written", "Entertainment"],
+    answer: "Entertainment"
+},
+{
+    q: "Which of the following statements is true about informal letters?",
+    options: [
+        "They require the sender's signature at the end",
+        "They always use professional language",
+        "They follow a strict structure",
+        "They are usually written to friends or family"
+    ],
+    answer: "They are usually written to friends or family"
+},
+{
+    q: "A well-written paragraph has the following qualities EXCEPT",
+    options: ["Originality", "Topic sentence", "Ambiguity", "Emphasis"],
+    answer: "Ambiguity"
+},
+{
+    q: "Which of the following is NOT a technique for research data collection?",
+    options: ["Observation", "Interviews", "Triangulation", "Use of questionnaires"],
+    answer: "Triangulation"
+},
+{
+    q: "Materials for research that are collected directly from the field are known as",
+    options: ["Secondary data", "Oral data", "Official data", "Primary data"],
+    answer: "Primary data"
+},
+{
+    q: "Academic materials that have been analysed, published, and made available for readers and other researchers are",
+    options: ["Clinical data", "Secondary data", "Tertiary data", "Primary data"],
+    answer: "Secondary data"
+},
+{
+    q: "The Senate has confirmed the nomination of Dr. Ebele Okoro as the ________ to India.",
+    options: ["Governor General", "Ambassador", "High Commissioner", "Comptroller General"],
+    answer: "High Commissioner"
+},
+{
+    q: "The expression, 'the former Head of State has joined his ancestors,' is an example of",
+    options: ["Synecdoche", "Oxymoron", "Euphemism", "Metaphor"],
+    answer: "Euphemism"
+},
+{
+    q: "All the following are elements of communication except",
+    options: ["The source", "The message", "The receiver", "The interpretation"],
+    answer: "The interpretation"
+},
+{
+    q: "What is the first language skill a person uses?",
+    options: ["Speaking", "Listening", "Writing", "Reading"],
+    answer: "Listening"
+},
+{
+    q: "Which is a receptive language skill among the following?",
+    options: ["Speaking", "Listening", "Writing", "Reading"],
+    answer: "Listening"
+},
+{
+    q: "An essay proposing the topic: 'Religion has done more harm than good in our society,' is an example of a/an",
+    options: ["Descriptive essay", "Argumentative essay", "Expository essay", "Narrative essay"],
+    answer: "Argumentative essay"
+},
+{
+    q: "When we read a passage very quickly in order to dissolve the main points in it, it is called",
+    options: ["Scanning", "Purposeful reading", "Skimming", "Extensive reading"],
+    answer: "Skimming"
+},
+{
+    q: "Identify the sentence elements: 'He is hardworking.'",
+    options: ["SV", "SVA", "SVO", "SVOO"],
+    answer: "SV"
+},
+{
+    q: "Identify the sentence elements: 'The competition is today.'",
+    options: ["SVA", "SVC", "SVO", "SVOO"],
+    answer: "SVA"
+},
+{
+    q: "The sentence that expresses the central idea in a paragraph is called",
+    options: ["Topic sentence", "Introductory sentence", "Concluding sentence", "Central sentence"],
+    answer: "Topic sentence"
+},
+{
+    q: "When conducting research, data can be collected through the following except",
+    options: ["Interview", "Observation", "Questionnaires", "Codification"],
+    answer: "Codification"
+},
+{
+    q: "Choose the correct option: 'Reading faults ________ reading.'",
+    options: ["Improve", "Impede", "Reduce", "Refine"],
+    answer: "Impede"
+},
+{
+    q: "Full stop, question mark, and exclamation are described as _______ punctuation marks.",
+    options: ["Word", "Internal", "End", "External"],
+    answer: "End"
+},
+{
+    q: "An essay proposing the topic: 'Social media has done more harm than good in our society,' is an example of a/an",
+    options: ["Descriptive essay", "Argumentative essay", "Expository essay", "Narrative essay"],
+    answer: "Argumentative essay"
+},
+{
+    q: "The Defence Counsel argued strongly against the ______.",
+    options: ["Defendant", "Complainant", "Witness", "Prosecution witness"],
+    answer: "Complainant"
+},
+{
+    q: "These are the essential components in any act of communication:",
+    options: [
+        "The writer, the speaker, and the reader",
+        "The speaker and the writer",
+        "The reader and the listener",
+        "The speaker, the message, and the listener"
+    ],
+    answer: "The speaker, the message, and the listener"
+},
+{
+    q: "In communication, the writer is also known as",
+    options: ["The speaker", "The listener", "The audience", "The message"],
+    answer: "The speaker"
+},
+{
+    q: "The stages of writing are:",
+    options: [
+        "Choosing a topic",
+        "Limiting the topic",
+        "Writing",
+        "Choosing a topic, writing a topic, making an outline, first draft, revision, final copy, and proofreading"
+    ],
+    answer: "Choosing a topic, writing a topic, making an outline, first draft, revision, final copy, and proofreading"
+},
+{
+    q: "The language skills include",
+    options: [
+        "Listening skills",
+        "Writing and reading skills",
+        "Reading and listening skills",
+        "Listening, speaking, reading, and writing skills"
+    ],
+    answer: "Listening, speaking, reading, and writing skills"
+},
+{
+    q: "Types of essays include the following:",
+    options: [
+        "Narrative and descriptive",
+        "Expository and argumentative",
+        "Letter writing and descriptive",
+        "Narrative, descriptive, expository, and argumentative essays"
+    ],
+    answer: "Narrative, descriptive, expository, and argumentative essays"
+},
+{
+    q: "The acceptable and coherent definition of a sentence is",
+    options: [
+        "A group of words made up of a subject and a predicate",
+        "A group of words that makes complete sense",
+        "A stretch of language which begins with a capital letter and ends with a full stop, a question mark, or an exclamation mark",
+        "The largest structural unit in terms of which the grammar of a language is organised"
+    ],
+    answer: "A stretch of language which begins with a capital letter and ends with a full stop, a question mark, or an exclamation mark"
+},
+{
+    q: "The sentence structure of 'Jane considers this book expensive' is",
+    options: ["SVO", "SVA", "SVOO", "SVOC"],
+    answer: "SVOC"
+},
+{
+    q: "A major function of literature is to _______ its audience.",
+    options: ["Satirise", "Deceive", "Downgrade", "Educate"],
+    answer: "Educate"
+},
+{
+    q: "The receiver of a message is also called the _______.",
+    options: ["Decoder", "Encoder", "Source", "Sender"],
+    answer: "Decoder"
+},
+{
+    q: "A compound sentence consists of at least ______.",
+    options: ["Two main clauses", "Two phrases", "A main clause and a subordinate clause", "A complex sentence"],
+    answer: "Two main clauses"
+},
+{
+    q: "An imperative sentence is also known as _______.",
+    options: ["A question", "A command", "A sentence", "An exclamation"],
+    answer: "A command"
+},
+{
+    q: "Academic, class, article, campus, semester, lecturer, and subjects are examples of",
+    options: [
+        "Register of judiciary",
+        "Register of medical practice",
+        "Register of education",
+        "Register of aviation"
+    ],
+    answer: "Register of education"
+},
+{
+    q: "The prose, poetry, and drama are",
+    options: ["Plays", "Styles", "Genres", "Forms"],
+    answer: "Genres"
+},
+{
+    q: "Which of the following is not a figure of speech?",
+    options: ["Hyperbole", "Metaphor", "Personification", "Characterization"],
+    answer: "Characterization"
+},
+{
+    q: "Which of these is not a form of communication?",
+    options: ["Non-verbal", "Visual", "Verbal", "Silence"],
+    answer: "Silence"
+}
+
+    /* 👉 KEEP ADDING UNTIL ALL 90 QUESTIONS ARE INCLUDED */
+];
+
+/* ================= RANDOMIZATION ================= */
+questions = shuffleArray(questions);
+
+questions.forEach(q => {
+    q.options = shuffleArray(q.options);
+});
+
+/* ================= VARIABLES ================= */
+let currentQuestion = 0;
+let userAnswers = {};
+let totalTime = 60 * 60; // 1 hour in seconds
+let timerInterval;
+
+/* ================= TIMER ================= */
+function startTimer() {
+    timerInterval = setInterval(() => {
+        totalTime--;
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+        document.getElementById("timer").textContent =
+            `Time Left: ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+
+        if (totalTime <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+        }
+    }, 1000);
+}
+
+/* ================= LOAD QUESTION ================= */
+function loadQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById("question").textContent =
+        `${currentQuestion + 1}. ${q.q}`;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+        const label = document.createElement("label");
+        label.innerHTML = `
+            <input type="radio" name="option" value="${opt}"
+            ${userAnswers[currentQuestion] === opt ? "checked" : ""}>
+            ${opt}
+        `;
+        optionsDiv.appendChild(label);
+    });
+}
+
+/* ================= NAVIGATION ================= */
+function saveAnswer() {
+    const selected = document.querySelector('input[name="option"]:checked');
+    if (selected) {
+        userAnswers[currentQuestion] = selected.value;
+    }
+}
+
+function nextQuestion() {
+    saveAnswer();
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+    }
+}
+
+function prevQuestion() {
+    saveAnswer();
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+    }
+}
+
+/* ================= SUBMIT & GRADE ================= */
+function submitExam() {
+    clearInterval(timerInterval);
+    saveAnswer();
+
+    let score = 0;
+    questions.forEach((q, index) => {
+        if (userAnswers[index] === q.answer) {
+            score++;
+        }
+    });
+
+    let percentage = Math.round((score / questions.length) * 100);
+    let status = percentage >= 50 ? "PASS" : "FAIL";
+
+    document.getElementById("quiz").style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("timer").style.display = "none";
+
+    document.getElementById("result").innerHTML = `
+        <p>You scored <strong>${score}</strong> out of <strong>${questions.length}</strong></p>
+        <p>Percentage: <strong>${percentage}%</strong></p>
+        <p class="${status === "PASS" ? "pass" : "fail"}">
+            STATUS: ${status}
+        </p>
+    `;
+}
+
+/* ================= UTILITY ================= */
+function shuffleArray(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+/* ================= START ================= */
+loadQuestion();
+startTimer();
+</script>
+
+</body>
+</html>
